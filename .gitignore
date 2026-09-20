@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# 生成物（音声・書き起こし・翻訳データはリポジトリに入れない）
+*.mp3
+*.m4a
+*.wav
+*.asr.json
+work/
+
+# テスト用のフィクスチャは追跡する
+!tests/fixtures/*.asr.json

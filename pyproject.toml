@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pzh"
+version = "0.1.0"
+description = "中国語ポッドキャストの音声から PodcastPlayer 用の字幕JSONを作るパイプライン"
+requires-python = ">=3.10"
+dependencies = [
+    "pypinyin>=0.53",
+    "jieba>=0.42.1",
+    "opencc-python-reimplemented>=0.1.7",
+]
+
+[project.optional-dependencies]
+mlx = ["mlx-whisper>=0.4.2"]
+faster = ["faster-whisper>=1.1.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+pzh = "pzh.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,907 @@
+{
+  "engine": "fixture",
+  "model": "large-v3",
+  "language": "zh",
+  "audio": "[中文播客] 新能源汽车 (20260919).mp3",
+  "duration": 31.0,
+  "segments": [
+    {
+      "id": 0,
+      "start": 0.0,
+      "end": 3.5,
+      "text": "大家好，欢迎收听今天的节目。",
+      "avg_logprob": -0.25,
+      "no_speech_prob": 0.02,
+      "compression_ratio": 1.4,
+      "words": [
+        {
+          "word": "大",
+          "start": 0.0,
+          "end": 0.25,
+          "probability": 0.95
+        },
+        {
+          "word": "家",
+          "start": 0.25,
+          "end": 0.5,
+          "probability": 0.95
+        },
+        {
+          "word": "好",
+          "start": 0.5,
+          "end": 0.75,
+          "probability": 0.95
+        },
+        {
+          "word": "，",
+          "start": 0.75,
+          "end": 1.0,
+          "probability": 0.95
+        },
+        {
+          "word": "欢",
+          "start": 1.0,
+          "end": 1.25,
+          "probability": 0.95
+        },
+        {
+          "word": "迎",
+          "start": 1.25,
+          "end": 1.5,
+          "probability": 0.95
+        },
+        {
+          "word": "收",
+          "start": 1.5,
+          "end": 1.75,
+          "probability": 0.95
+        },
+        {
+          "word": "听",
+          "start": 1.75,
+          "end": 2.0,
+          "probability": 0.95
+        },
+        {
+          "word": "今",
+          "start": 2.0,
+          "end": 2.25,
+          "probability": 0.95
+        },
+        {
+          "word": "天",
+          "start": 2.25,
+          "end": 2.5,
+          "probability": 0.95
+        },
+        {
+          "word": "的",
+          "start": 2.5,
+          "end": 2.75,
+          "probability": 0.95
+        },
+        {
+          "word": "节",
+          "start": 2.75,
+          "end": 3.0,
+          "probability": 0.95
+        },
+        {
+          "word": "目",
+          "start": 3.0,
+          "end": 3.25,
+          "probability": 0.95
+        },
+        {
+          "word": "。",
+          "start": 3.25,
+          "end": 3.5,
+          "probability": 0.95
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "start": 3.5,
+      "end": 9.2,
+      "text": "今天我們要聊的話題是中國的新能源汽車產業。",
+      "avg_logprob": -0.25,
+      "no_speech_prob": 0.02,
+      "compression_ratio": 1.4,
+      "words": [
+        {
+          "word": "今",
+          "start": 3.5,
+          "end": 3.771,
+          "probability": 0.95
+        },
+        {
+          "word": "天",
+          "start": 3.771,
+          "end": 4.043,
+          "probability": 0.95
+        },
+        {
+          "word": "我",
+          "start": 4.043,
+          "end": 4.314,
+          "probability": 0.95
+        },
+        {
+          "word": "們",
+          "start": 4.314,
+          "end": 4.586,
+          "probability": 0.95
+        },
+        {
+          "word": "要",
+          "start": 4.586,
+          "end": 4.857,
+          "probability": 0.95
+        },
+        {
+          "word": "聊",
+          "start": 4.857,
+          "end": 5.129,
+          "probability": 0.95
+        },
+        {
+          "word": "的",
+          "start": 5.129,
+          "end": 5.4,
+          "probability": 0.95
+        },
+        {
+          "word": "話",
+          "start": 5.4,
+          "end": 5.671,
+          "probability": 0.95
+        },
+        {
+          "word": "題",
+          "start": 5.671,
+          "end": 5.943,
+          "probability": 0.95
+        },
+        {
+          "word": "是",
+          "start": 5.943,
+          "end": 6.214,
+          "probability": 0.95
+        },
+        {
+          "word": "中",
+          "start": 6.214,
+          "end": 6.486,
+          "probability": 0.95
+        },
+        {
+          "word": "國",
+          "start": 6.486,
+          "end": 6.757,
+          "probability": 0.95
+        },
+        {
+          "word": "的",
+          "start": 6.757,
+          "end": 7.029,
+          "probability": 0.95
+        },
+        {
+          "word": "新",
+          "start": 7.029,
+          "end": 7.3,
+          "probability": 0.95
+        },
+        {
+          "word": "能",
+          "start": 7.3,
+          "end": 7.571,
+          "probability": 0.95
+        },
+        {
+          "word": "源",
+          "start": 7.571,
+          "end": 7.843,
+          "probability": 0.95
+        },
+        {
+          "word": "汽",
+          "start": 7.843,
+          "end": 8.114,
+          "probability": 0.95
+        },
+        {
+          "word": "車",
+          "start": 8.114,
+          "end": 8.386,
+          "probability": 0.95
+        },
+        {
+          "word": "產",
+          "start": 8.386,
+          "end": 8.657,
+          "probability": 0.95
+        },
+        {
+          "word": "業",
+          "start": 8.657,
+          "end": 8.929,
+          "probability": 0.95
+        },
+        {
+          "word": "。",
+          "start": 8.929,
+          "end": 9.2,
+          "probability": 0.95
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": 9.2,
+      "end": 16.4,
+      "text": "去年，中国的新能源汽车出口量首次超过日本，成为全球第一。",
+      "avg_logprob": -0.25,
+      "no_speech_prob": 0.02,
+      "compression_ratio": 1.4,
+      "words": [
+        {
+          "word": "去",
+          "start": 9.2,
+          "end": 9.457,
+          "probability": 0.95
+        },
+        {
+          "word": "年",
+          "start": 9.457,
+          "end": 9.714,
+          "probability": 0.95
+        },
+        {
+          "word": "，",
+          "start": 9.714,
+          "end": 9.971,
+          "probability": 0.95
+        },
+        {
+          "word": "中",
+          "start": 9.971,
+          "end": 10.229,
+          "probability": 0.95
+        },
+        {
+          "word": "国",
+          "start": 10.229,
+          "end": 10.486,
+          "probability": 0.95
+        },
+        {
+          "word": "的",
+          "start": 10.486,
+          "end": 10.743,
+          "probability": 0.95
+        },
+        {
+          "word": "新",
+          "start": 10.743,
+          "end": 11.0,
+          "probability": 0.95
+        },
+        {
+          "word": "能",
+          "start": 11.0,
+          "end": 11.257,
+          "probability": 0.95
+        },
+        {
+          "word": "源",
+          "start": 11.257,
+          "end": 11.514,
+          "probability": 0.95
+        },
+        {
+          "word": "汽",
+          "start": 11.514,
+          "end": 11.771,
+          "probability": 0.95
+        },
+        {
+          "word": "车",
+          "start": 11.771,
+          "end": 12.029,
+          "probability": 0.95
+        },
+        {
+          "word": "出",
+          "start": 12.029,
+          "end": 12.286,
+          "probability": 0.95
+        },
+        {
+          "word": "口",
+          "start": 12.286,
+          "end": 12.543,
+          "probability": 0.95
+        },
+        {
+          "word": "量",
+          "start": 12.543,
+          "end": 12.8,
+          "probability": 0.95
+        },
+        {
+          "word": "首",
+          "start": 12.8,
+          "end": 13.057,
+          "probability": 0.95
+        },
+        {
+          "word": "次",
+          "start": 13.057,
+          "end": 13.314,
+          "probability": 0.95
+        },
+        {
+          "word": "超",
+          "start": 13.314,
+          "end": 13.571,
+          "probability": 0.95
+        },
+        {
+          "word": "过",
+          "start": 13.571,
+          "end": 13.829,
+          "probability": 0.95
+        },
+        {
+          "word": "日",
+          "start": 13.829,
+          "end": 14.086,
+          "probability": 0.95
+        },
+        {
+          "word": "本",
+          "start": 14.086,
+          "end": 14.343,
+          "probability": 0.95
+        },
+        {
+          "word": "，",
+          "start": 14.343,
+          "end": 14.6,
+          "probability": 0.95
+        },
+        {
+          "word": "成",
+          "start": 14.6,
+          "end": 14.857,
+          "probability": 0.95
+        },
+        {
+          "word": "为",
+          "start": 14.857,
+          "end": 15.114,
+          "probability": 0.95
+        },
+        {
+          "word": "全",
+          "start": 15.114,
+          "end": 15.371,
+          "probability": 0.95
+        },
+        {
+          "word": "球",
+          "start": 15.371,
+          "end": 15.629,
+          "probability": 0.95
+        },
+        {
+          "word": "第",
+          "start": 15.629,
+          "end": 15.886,
+          "probability": 0.95
+        },
+        {
+          "word": "一",
+          "start": 15.886,
+          "end": 16.143,
+          "probability": 0.95
+        },
+        {
+          "word": "。",
+          "start": 16.143,
+          "end": 16.4,
+          "probability": 0.95
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "start": 16.4,
+      "end": 19.0,
+      "text": "请不吝点赞 订阅 转发 打赏支持明镜与点点栏目",
+      "avg_logprob": -1.2,
+      "no_speech_prob": 0.85,
+      "compression_ratio": 1.4,
+      "words": [
+        {
+          "word": "请",
+          "start": 16.4,
+          "end": 16.513,
+          "probability": 0.95
+        },
+        {
+          "word": "不",
+          "start": 16.513,
+          "end": 16.626,
+          "probability": 0.95
+        },
+        {
+          "word": "吝",
+          "start": 16.626,
+          "end": 16.739,
+          "probability": 0.95
+        },
+        {
+          "word": "点",
+          "start": 16.739,
+          "end": 16.852,
+          "probability": 0.95
+        },
+        {
+          "word": "赞",
+          "start": 16.852,
+          "end": 16.965,
+          "probability": 0.95
+        },
+        {
+          "word": " ",
+          "start": 16.965,
+          "end": 17.078,
+          "probability": 0.95
+        },
+        {
+          "word": "订",
+          "start": 17.078,
+          "end": 17.191,
+          "probability": 0.95
+        },
+        {
+          "word": "阅",
+          "start": 17.191,
+          "end": 17.304,
+          "probability": 0.95
+        },
+        {
+          "word": " ",
+          "start": 17.304,
+          "end": 17.417,
+          "probability": 0.95
+        },
+        {
+          "word": "转",
+          "start": 17.417,
+          "end": 17.53,
+          "probability": 0.95
+        },
+        {
+          "word": "发",
+          "start": 17.53,
+          "end": 17.643,
+          "probability": 0.95
+        },
+        {
+          "word": " ",
+          "start": 17.643,
+          "end": 17.757,
+          "probability": 0.95
+        },
+        {
+          "word": "打",
+          "start": 17.757,
+          "end": 17.87,
+          "probability": 0.95
+        },
+        {
+          "word": "赏",
+          "start": 17.87,
+          "end": 17.983,
+          "probability": 0.95
+        },
+        {
+          "word": "支",
+          "start": 17.983,
+          "end": 18.096,
+          "probability": 0.95
+        },
+        {
+          "word": "持",
+          "start": 18.096,
+          "end": 18.209,
+          "probability": 0.95
+        },
+        {
+          "word": "明",
+          "start": 18.209,
+          "end": 18.322,
+          "probability": 0.95
+        },
+        {
+          "word": "镜",
+          "start": 18.322,
+          "end": 18.435,
+          "probability": 0.95
+        },
+        {
+          "word": "与",
+          "start": 18.435,
+          "end": 18.548,
+          "probability": 0.95
+        },
+        {
+          "word": "点",
+          "start": 18.548,
+          "end": 18.661,
+          "probability": 0.95
+        },
+        {
+          "word": "点",
+          "start": 18.661,
+          "end": 18.774,
+          "probability": 0.95
+        },
+        {
+          "word": "栏",
+          "start": 18.774,
+          "end": 18.887,
+          "probability": 0.95
+        },
+        {
+          "word": "目",
+          "start": 18.887,
+          "end": 19.0,
+          "probability": 0.95
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "start": 19.6,
+      "end": 24.1,
+      "text": "专家认为，这是不可避免的结构性调整。",
+      "avg_logprob": -0.25,
+      "no_speech_prob": 0.02,
+      "compression_ratio": 1.4,
+      "words": [
+        {
+          "word": "专",
+          "start": 19.6,
+          "end": 19.85,
+          "probability": 0.95
+        },
+        {
+          "word": "家",
+          "start": 19.85,
+          "end": 20.1,
+          "probability": 0.95
+        },
+        {
+          "word": "认",
+          "start": 20.1,
+          "end": 20.35,
+          "probability": 0.95
+        },
+        {
+          "word": "为",
+          "start": 20.35,
+          "end": 20.6,
+          "probability": 0.95
+        },
+        {
+          "word": "，",
+          "start": 20.6,
+          "end": 20.85,
+          "probability": 0.95
+        },
+        {
+          "word": "这",
+          "start": 20.85,
+          "end": 21.1,
+          "probability": 0.95
+        },
+        {
+          "word": "是",
+          "start": 21.1,
+          "end": 21.35,
+          "probability": 0.95
+        },
+        {
+          "word": "不",
+          "start": 21.35,
+          "end": 21.6,
+          "probability": 0.95
+        },
+        {
+          "word": "可",
+          "start": 21.6,
+          "end": 21.85,
+          "probability": 0.95
+        },
+        {
+          "word": "避",
+          "start": 21.85,
+          "end": 22.1,
+          "probability": 0.95
+        },
+        {
+          "word": "免",
+          "start": 22.1,
+          "end": 22.35,
+          "probability": 0.95
+        },
+        {
+          "word": "的",
+          "start": 22.35,
+          "end": 22.6,
+          "probability": 0.95
+        },
+        {
+          "word": "结",
+          "start": 22.6,
+          "end": 22.85,
+          "probability": 0.95
+        },
+        {
+          "word": "构",
+          "start": 22.85,
+          "end": 23.1,
+          "probability": 0.95
+        },
+        {
+          "word": "性",
+          "start": 23.1,
+          "end": 23.35,
+          "probability": 0.95
+        },
+        {
+          "word": "调",
+          "start": 23.35,
+          "end": 23.6,
+          "probability": 0.95
+        },
+        {
+          "word": "整",
+          "start": 23.6,
+          "end": 23.85,
+          "probability": 0.95
+        },
+        {
+          "word": "。",
+          "start": 23.85,
+          "end": 24.1,
+          "probability": 0.95
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "start": 24.1,
+      "end": 26.0,
+      "text": "好的好的好的好的好的好的好的",
+      "avg_logprob": -0.25,
+      "no_speech_prob": 0.02,
+      "compression_ratio": 3.1,
+      "words": [
+        {
+          "word": "好",
+          "start": 24.1,
+          "end": 24.236,
+          "probability": 0.95
+        },
+        {
+          "word": "的",
+          "start": 24.236,
+          "end": 24.371,
+          "probability": 0.95
+        },
+        {
+          "word": "好",
+          "start": 24.371,
+          "end": 24.507,
+          "probability": 0.95
+        },
+        {
+          "word": "的",
+          "start": 24.507,
+          "end": 24.643,
+          "probability": 0.95
+        },
+        {
+          "word": "好",
+          "start": 24.643,
+          "end": 24.779,
+          "probability": 0.95
+        },
+        {
+          "word": "的",
+          "start": 24.779,
+          "end": 24.914,
+          "probability": 0.95
+        },
+        {
+          "word": "好",
+          "start": 24.914,
+          "end": 25.05,
+          "probability": 0.95
+        },
+        {
+          "word": "的",
+          "start": 25.05,
+          "end": 25.186,
+          "probability": 0.95
+        },
+        {
+          "word": "好",
+          "start": 25.186,
+          "end": 25.321,
+          "probability": 0.95
+        },
+        {
+          "word": "的",
+          "start": 25.321,
+          "end": 25.457,
+          "probability": 0.95
+        },
+        {
+          "word": "好",
+          "start": 25.457,
+          "end": 25.593,
+          "probability": 0.95
+        },
+        {
+          "word": "的",
+          "start": 25.593,
+          "end": 25.729,
+          "probability": 0.95
+        },
+        {
+          "word": "好",
+          "start": 25.729,
+          "end": 25.864,
+          "probability": 0.95
+        },
+        {
+          "word": "的",
+          "start": 25.864,
+          "end": 26.0,
+          "probability": 0.95
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "start": 26.5,
+      "end": 30.2,
+      "text": "那么, 明年的走势会怎么样呢?",
+      "avg_logprob": -0.85,
+      "no_speech_prob": 0.02,
+      "compression_ratio": 1.4,
+      "words": [
+        {
+          "word": "那",
+          "start": 26.5,
+          "end": 26.747,
+          "probability": 0.95
+        },
+        {
+          "word": "么",
+          "start": 26.747,
+          "end": 26.993,
+          "probability": 0.95
+        },
+        {
+          "word": ",",
+          "start": 26.993,
+          "end": 27.24,
+          "probability": 0.95
+        },
+        {
+          "word": " ",
+          "start": 27.24,
+          "end": 27.487,
+          "probability": 0.95
+        },
+        {
+          "word": "明",
+          "start": 27.487,
+          "end": 27.733,
+          "probability": 0.95
+        },
+        {
+          "word": "年",
+          "start": 27.733,
+          "end": 27.98,
+          "probability": 0.95
+        },
+        {
+          "word": "的",
+          "start": 27.98,
+          "end": 28.227,
+          "probability": 0.95
+        },
+        {
+          "word": "走",
+          "start": 28.227,
+          "end": 28.473,
+          "probability": 0.95
+        },
+        {
+          "word": "势",
+          "start": 28.473,
+          "end": 28.72,
+          "probability": 0.95
+        },
+        {
+          "word": "会",
+          "start": 28.72,
+          "end": 28.967,
+          "probability": 0.95
+        },
+        {
+          "word": "怎",
+          "start": 28.967,
+          "end": 29.213,
+          "probability": 0.95
+        },
+        {
+          "word": "么",
+          "start": 29.213,
+          "end": 29.46,
+          "probability": 0.95
+        },
+        {
+          "word": "样",
+          "start": 29.46,
+          "end": 29.707,
+          "probability": 0.95
+        },
+        {
+          "word": "呢",
+          "start": 29.707,
+          "end": 29.953,
+          "probability": 0.95
+        },
+        {
+          "word": "?",
+          "start": 29.953,
+          "end": 30.2,
+          "probability": 0.95
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "start": 30.5,
+      "end": 31.0,
+      "text": "对。",
+      "avg_logprob": -0.25,
+      "no_speech_prob": 0.02,
+      "compression_ratio": 1.4,
+      "words": [
+        {
+          "word": "对",
+          "start": 30.5,
+          "end": 30.75,
+          "probability": 0.95
+        },
+        {
+          "word": "。",
+          "start": 30.75,
+          "end": 31.0,
+          "probability": 0.95
+        }
+      ]
+    }
+  ]
+}

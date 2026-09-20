@@ -1,0 +1,11 @@
+# 必須
+pypinyin>=0.53
+jieba>=0.42.1
+opencc-python-reimplemented>=0.1.7
+
+# 文字起こしエンジン（いずれか一つ。setup_mac.sh が Apple Silicon 向けに mlx を入れる）
+# mlx-whisper>=0.4.2          ; Apple Silicon 推奨
+# faster-whisper>=1.1.0       ; CPU フォールバック
+
+# 開発
+pytest>=8.0
