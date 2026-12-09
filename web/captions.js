@@ -114,7 +114,7 @@ export class LiveCaptions {
     rec.onerror = (event) => {
       if (["not-allowed", "service-not-allowed", "audio-capture"].includes(event.error)) {
         this.active = false;
-        this.onError("字幕を出すにはマイクが必要です。「CC」ボタンを押すか、ブラウザの設定でマイクを許可してください。");
+        this.onError("音声から字幕を作るにはマイクが必要です。「CC」ボタンを押すか、設定でマイクを許可してください。");
       } else if (!["no-speech", "aborted"].includes(event.error)) {
         this.failures += 1;
       }
