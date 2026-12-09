@@ -120,8 +120,10 @@ async function translateText(text, from, to) {
   return data.text;
 }
 
+// 原文（元の言語）はマイクで聞き取って画面上部に出す。日本語は YouTube プレーヤーの字幕で出す。
 const captions = new LiveCaptions({
   translate: translateText,
+  translateToJapanese: false,
   render: renderCaptions,
   onError: (message) => {
     toast(message, 5000);
@@ -129,27 +131,72 @@ const captions = new LiveCaptions({
   },
 });
 
-/** 元の言語と日本語訳の2段。それぞれ新しい文字が下から流れてくる。 */
-function renderCaptions({ original, translated, lang }) {
-  els.captionOriginal.textContent = original;
-  els.captionJa.textContent = translated;
+/** マイクで聞き取った原文（新しい文字が下から流れてくる）。聞き取り中で文字がまだ無ければ、その旨を薄く出す。 */
+function renderCaptions({ original, translated, active, lang }) {
+  els.captionOriginal.textContent = original || (active ? "（原文を聞き取っています…）" : "");
+  els.captionOriginal.classList.toggle("waiting", !original);
   els.captionOriginal.lang = { en: "en", zh: "zh-CN", es: "es", fr: "fr", ja: "ja" }[lang] ?? "";
-  els.captionJa.parentElement.hidden = lang === "ja";
-  els.captions.hidden = !original;
+  els.captionJa.textContent = translated;
+  els.captionJa.parentElement.hidden = !translated;
+  els.captions.hidden = !original && !active;
 }
 
 function updateCaptionsButton() {
-  els.captionsToggle.setAttribute("aria-pressed", String(state.captionsOn && captions.active));
+  els.captionsToggle.setAttribute("aria-pressed", String(state.captionsOn));
 }
 
-/** 動画が再生中なら字幕の聞き取りを始める（話しかけ中は動画の声と混ざるので始めない）。 */
+/** 原文をマイクで聞き取る必要があるか（日本語の動画なら、YouTube の日本語字幕がそのまま原文なので不要）。 */
+const needsMicCaptions = () => state.lang !== "ja" && LiveCaptions.supported;
+
+/** 動画が再生中なら字幕を出す（話しかけ中は動画の声と混ざるのでマイクは始めない）。 */
 function startCaptionsIfPlaying() {
   const YT = window.YT;
   const playing = state.player && YT && state.player.getPlayerState?.() === YT.PlayerState.PLAYING;
-  if (state.captionsOn && playing && !recognizer) {
-    captions.start(state.lang, LANGUAGES[state.lang].speech);
+  if (state.captionsOn && playing) {
+    applyPlayerCaptions();
+    if (needsMicCaptions() && !recognizer) captions.start(state.lang, LANGUAGES[state.lang].speech);
   }
   updateCaptionsButton();
+}
+
+/**
+ * YouTube プレーヤー自身の字幕を日本語で出す。
+ * 動画に日本語の字幕があればそれを、無ければ元の言語の字幕（自動生成を含む）を YouTube の自動翻訳で日本語にする。
+ * 字幕の一覧は字幕モジュールの読み込み後にしか取れないので、onApiChange と再生開始時に何度か呼ぶ。
+ */
+function applyPlayerCaptions() {
+  const player = state.player;
+  if (!player?.setOption) return;
+  try {
+    if (!state.captionsOn) {
+      player.unloadModule("captions");
+      state.playerCaptionKey = "";
+      return;
+    }
+    player.loadModule("captions");
+    const list = player.getOption("captions", "tracklist") || [];
+    if (!list.length) return; // まだ読み込まれていない
+    const lang = (t) => t.languageCode || "";
+    const isJa = (t) => lang(t).startsWith("ja");
+    const want = state.lang === "zh" ? "zh" : state.lang;
+
+    let track = list.find((t) => isJa(t) && t.kind !== "asr");
+    if (!track && state.lang === "ja") track = list.find(isJa);
+    if (!track) {
+      const source =
+        list.find((t) => lang(t).startsWith(want) && t.kind !== "asr") ||
+        list.find((t) => lang(t).startsWith(want)) ||
+        list.find((t) => t.kind !== "asr") ||
+        list[0];
+      track = { ...source, translationLanguage: { languageCode: "ja", languageName: "日本語" } };
+    }
+    const key = `${player.getVideoData?.().video_id}:${lang(track)}:${track.kind ?? ""}:${track.translationLanguage ? "ja" : ""}`;
+    if (key === state.playerCaptionKey) return;
+    player.setOption("captions", "track", track);
+    state.playerCaptionKey = key;
+  } catch {
+    /* 字幕の無い動画など */
+  }
 }
 
 // ---------------------------------------------------------------- 音声認識
@@ -321,6 +368,9 @@ async function play(index) {
         playerVars: {
           autoplay: 1,
           playsinline: 1,
+          cc_load_policy: 1, // YouTube の字幕を最初から出す
+          cc_lang_pref: "ja",
+          hl: "ja",
           rel: 0,
           fs: 1,
           iv_load_policy: 3,
@@ -334,12 +384,14 @@ async function play(index) {
           },
           onStateChange,
           onError,
+          onApiChange: applyPlayerCaptions, // 字幕モジュールが読み込まれたら日本語字幕を選ぶ
         },
       });
     });
     await state.playerReady;
   } else {
     await state.playerReady;
+    state.playerCaptionKey = "";
     state.player.loadVideoById(item.id);
   }
   armWatchdog();
@@ -368,6 +420,9 @@ function onStateChange(event) {
     clearTimeout(state.watchdog);
     if (state.player.isMuted()) els.unmute.hidden = false;
     startCaptionsIfPlaying();
+    // 字幕の一覧が遅れて届くことがあるので、少し後にもう一度選び直す
+    setTimeout(applyPlayerCaptions, 1500);
+    setTimeout(applyPlayerCaptions, 4000);
   } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
     captions.stop();
     updateCaptionsButton();
@@ -481,20 +536,23 @@ els.unmute.addEventListener("click", () => {
 
 els.captionsToggle.addEventListener("click", () => {
   wakeControls();
-  if (!LiveCaptions.supported) {
-    toast("このブラウザは音声認識に対応していないため、字幕を出せません", 4000);
-    return;
-  }
-  if (state.captionsOn && captions.active) {
+  const lang = LANGUAGES[state.lang];
+  if (!state.captionsOn) {
+    state.captionsOn = true;
+    applyPlayerCaptions();
+    // マイクはタップの中で始める必要がある（iPhone / iPad）
+    if (needsMicCaptions()) captions.start(state.lang, lang.speech);
+    toast(needsMicCaptions() ? `字幕オン：上に${lang.name}（原文）、下に日本語` : "字幕をオンにしました");
+  } else if (needsMicCaptions() && !captions.active) {
+    // 日本語字幕は出ているが、原文の聞き取りが止まっている → 聞き取りだけやり直す
+    captions.start(state.lang, lang.speech);
+    toast(`${lang.name}（原文）の聞き取りを再開しました`);
+  } else {
     state.captionsOn = false;
     captions.stop();
     captions.clear();
+    applyPlayerCaptions();
     toast("字幕をオフにしました");
-  } else {
-    state.captionsOn = true;
-    // 再生中でなくても、ボタンを押したら聞き取りを始める（タップの中で始める必要があるため）
-    captions.start(state.lang, LANGUAGES[state.lang].speech);
-    toast(`字幕をオンにしました（${LANGUAGES[state.lang].name}）`);
   }
   updateCaptionsButton();
 });
