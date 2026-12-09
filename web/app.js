@@ -21,6 +21,8 @@ const els = {
   drawer: $("#drawer"),
   candidates: $("#candidates"),
   captions: $("#captions"),
+  captionOriginal: $("#caption-original"),
+  captionJa: $("#caption-ja"),
   captionsToggle: $("#toggle-captions"),
 };
 
@@ -127,34 +129,13 @@ const captions = new LiveCaptions({
   },
 });
 
-function renderCaptions({ lines, interim }) {
-  const blocks = lines.map(({ original, translated }) => {
-    const block = document.createElement("div");
-    block.className = "cap";
-    const o = document.createElement("p");
-    o.className = "cap-original";
-    o.textContent = original;
-    block.append(o);
-    if (translated) {
-      const t = document.createElement("p");
-      t.className = "cap-ja";
-      t.textContent = translated;
-      block.append(t);
-    }
-    return block;
-  });
-  if (interim) {
-    const block = document.createElement("div");
-    block.className = "cap interim";
-    const o = document.createElement("p");
-    o.className = "cap-original";
-    o.textContent = interim;
-    block.append(o);
-    blocks.push(block);
-  }
-  // 古いものから消して、最大2つまで表示する
-  els.captions.replaceChildren(...blocks.slice(-2));
-  els.captions.hidden = blocks.length === 0;
+/** 元の言語と日本語訳の2段。それぞれ新しい文字が下から流れてくる。 */
+function renderCaptions({ original, translated, lang }) {
+  els.captionOriginal.textContent = original;
+  els.captionJa.textContent = translated;
+  els.captionOriginal.lang = { en: "en", zh: "zh-CN", es: "es", fr: "fr", ja: "ja" }[lang] ?? "";
+  els.captionJa.parentElement.hidden = lang === "ja";
+  els.captions.hidden = !original;
 }
 
 function updateCaptionsButton() {
