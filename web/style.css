@@ -137,6 +137,7 @@ svg { width: 100%; height: 100%; fill: currentColor; }
   transition: opacity 0.4s;
 }
 .controls > * { pointer-events: auto; }
+.controls > .now-title { pointer-events: none; }
 .controls.idle { opacity: 0.25; }
 
 .icon-btn {
@@ -160,8 +161,8 @@ svg { width: 100%; height: 100%; fill: currentColor; }
 .captions {
   position: absolute;
   left: 50%;
-  /* 下は YouTube プレーヤーの日本語字幕が出るので、原文は上に出す */
-  top: calc(env(safe-area-inset-top) + 66px);
+  /* 音声から作った字幕（YouTube の字幕が無い動画だけ）。ふつうの字幕と同じく下に出す */
+  bottom: calc(env(safe-area-inset-bottom) + 72px);
   transform: translateX(-50%);
   width: min(94vw, 960px);
   display: grid;
