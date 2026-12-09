@@ -14,9 +14,11 @@ export class LiveCaptions {
    * @param {(text: string, from: string, to: string) => Promise<string>} opts.translate
    * @param {(view: { original: string, translated: string, active: boolean, lang: string }) => void} opts.render
    * @param {(message: string) => void} opts.onError
+   * @param {boolean} [opts.translateToJapanese] false なら元の言語だけを出す（日本語は YouTube の字幕で出す場合）
    */
-  constructor({ translate, render, onError }) {
+  constructor({ translate, render, onError, translateToJapanese = true }) {
     this.translateFn = translate;
+    this.translateToJapanese = translateToJapanese;
     this.render = render;
     this.onError = onError;
     this.active = false;
@@ -143,7 +145,7 @@ export class LiveCaptions {
   // ---------------------------------------------------------------- 翻訳
 
   get needsTranslation() {
-    return this.lang !== "ja";
+    return this.translateToJapanese && this.lang !== "ja";
   }
 
   addSegment(original, provisional = "") {
