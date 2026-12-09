@@ -46,3 +46,32 @@ export function cleanQuery(raw) {
   }
   return text || original;
 }
+
+// ---------------------------------------------------------------- 言語の指定
+
+/** 話して選べる言語。speech は音声認識（字幕の文字起こし）で使う言語コード。 */
+export const LANGUAGES = {
+  ja: { name: "日本語", speech: "ja-JP", words: [] },
+  en: { name: "英語", speech: "en-US", words: ["英語", "えいご", "エイゴ", "イングリッシュ", "english"] },
+  zh: { name: "中国語", speech: "zh-CN", words: ["中国語", "ちゅうごくご", "チュウゴクゴ", "中文"] },
+  es: { name: "スペイン語", speech: "es-ES", words: ["スペイン語", "すぺいんご", "スペインご"] },
+  fr: { name: "フランス語", speech: "fr-FR", words: ["フランス語", "ふらんすご", "フランスご"] },
+};
+
+const LANG_WORDS = Object.entries(LANGUAGES).flatMap(([code, { words }]) => words.map((w) => [w, code]));
+// 「英語で」「英語版で」。「英語の」は「英語の勉強」のように内容を指すことが多いので使わない。
+const LANG_RE = new RegExp(`(${LANG_WORDS.map(([w]) => w).join("|")})(?:版)?で`, "i");
+
+/**
+ * 「英語で猫の動画が見たい」→ { lang: "en", query: "猫" }
+ * 「猫の動画を英語で見たい」→ { lang: "en", query: "猫" }
+ * 言語の指定が無ければ lang は "ja"。query は日本語のまま（翻訳は呼び出し側で行う）。
+ */
+export function parseRequest(raw) {
+  const text = String(raw ?? "");
+  const m = text.match(LANG_RE);
+  if (!m) return { lang: "ja", query: cleanQuery(text) };
+  const lang = LANG_WORDS.find(([w]) => w.toLowerCase() === m[1].toLowerCase())[1];
+  const rest = text.slice(0, m.index) + text.slice(m.index + m[0].length);
+  return { lang, query: cleanQuery(rest) };
+}

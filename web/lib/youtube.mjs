@@ -4,12 +4,24 @@
 const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15";
 
-export async function searchYouTube(query, { limit = 10, fetchImpl = fetch } = {}) {
+// 言語ごとの YouTube の表示言語（hl）・地域（gl）。その言語の動画が上に来やすくなる。
+const REGIONS = {
+  ja: { hl: "ja", gl: "JP", accept: "ja-JP,ja;q=0.9" },
+  en: { hl: "en", gl: "US", accept: "en-US,en;q=0.9" },
+  zh: { hl: "zh-CN", gl: "SG", accept: "zh-CN,zh;q=0.9" },
+  es: { hl: "es", gl: "ES", accept: "es-ES,es;q=0.9" },
+  fr: { hl: "fr", gl: "FR", accept: "fr-FR,fr;q=0.9" },
+};
+
+export async function searchYouTube(query, { limit = 10, fetchImpl = fetch, lang = "ja" } = {}) {
+  const region = REGIONS[lang] ?? REGIONS.ja;
   // sp=EgIQAQ== は「種類: 動画」のフィルタ（チャンネル・再生リストを除く）
-  const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}&sp=EgIQAQ%3D%3D`;
+  const url =
+    `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}` +
+    `&sp=EgIQAQ%3D%3D&hl=${region.hl}&gl=${region.gl}`;
   const res = await fetchImpl(url, {
     headers: {
-      "Accept-Language": "ja-JP,ja;q=0.9,en;q=0.8",
+      "Accept-Language": region.accept,
       "User-Agent": UA,
       Cookie: "SOCS=CAI; CONSENT=YES+1",
     },

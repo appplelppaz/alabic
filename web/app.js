@@ -1,4 +1,5 @@
-import { cleanQuery } from "./query.js";
+import { LANGUAGES, parseRequest } from "./query.js";
+import { LiveCaptions } from "./captions.js";
 
 const $ = (selector) => document.querySelector(selector);
 const els = {
@@ -19,6 +20,8 @@ const els = {
   toast: $("#toast"),
   drawer: $("#drawer"),
   candidates: $("#candidates"),
+  captions: $("#captions"),
+  captionsToggle: $("#toggle-captions"),
 };
 
 const state = {
@@ -29,6 +32,8 @@ const state = {
   watchdog: 0,
   toastTimer: 0,
   idleTimer: 0,
+  lang: "ja", // 今の動画の言語（「英語で〇〇」で選ぶ）
+  captionsOn: true, // 字幕（文字起こし＋日本語訳）を出すか
 };
 
 // ---------------------------------------------------------------- 全画面
@@ -83,6 +88,8 @@ function showStage() {
 
 function closeStage() {
   clearTimeout(state.watchdog);
+  captions.stop();
+  captions.clear();
   state.player?.stopVideo?.();
   els.stage.hidden = true;
   els.drawer.hidden = true;
@@ -99,6 +106,69 @@ function wakeControls() {
   els.controls.classList.remove("idle");
   clearTimeout(state.idleTimer);
   state.idleTimer = setTimeout(() => els.controls.classList.add("idle"), 3000);
+}
+
+// ---------------------------------------------------------------- 翻訳・字幕
+
+async function translateText(text, from, to) {
+  const params = new URLSearchParams({ text, from, to });
+  const res = await fetch(`api/translate?${params}`);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data.text;
+}
+
+const captions = new LiveCaptions({
+  translate: translateText,
+  render: renderCaptions,
+  onError: (message) => {
+    toast(message, 5000);
+    updateCaptionsButton();
+  },
+});
+
+function renderCaptions({ lines, interim }) {
+  const blocks = lines.map(({ original, translated }) => {
+    const block = document.createElement("div");
+    block.className = "cap";
+    const o = document.createElement("p");
+    o.className = "cap-original";
+    o.textContent = original;
+    block.append(o);
+    if (translated) {
+      const t = document.createElement("p");
+      t.className = "cap-ja";
+      t.textContent = translated;
+      block.append(t);
+    }
+    return block;
+  });
+  if (interim) {
+    const block = document.createElement("div");
+    block.className = "cap interim";
+    const o = document.createElement("p");
+    o.className = "cap-original";
+    o.textContent = interim;
+    block.append(o);
+    blocks.push(block);
+  }
+  // 古いものから消して、最大2つまで表示する
+  els.captions.replaceChildren(...blocks.slice(-2));
+  els.captions.hidden = blocks.length === 0;
+}
+
+function updateCaptionsButton() {
+  els.captionsToggle.setAttribute("aria-pressed", String(state.captionsOn && captions.active));
+}
+
+/** 動画が再生中なら字幕の聞き取りを始める（話しかけ中は動画の声と混ざるので始めない）。 */
+function startCaptionsIfPlaying() {
+  const YT = window.YT;
+  const playing = state.player && YT && state.player.getPlayerState?.() === YT.PlayerState.PLAYING;
+  if (state.captionsOn && playing && !recognizer) {
+    captions.start(state.lang, LANGUAGES[state.lang].speech);
+  }
+  updateCaptionsButton();
 }
 
 // ---------------------------------------------------------------- 音声認識
@@ -124,6 +194,9 @@ function startListening() {
     recognizer.stop();
     return;
   }
+  // 字幕の聞き取りと同時には使えないので止める
+  captions.stop();
+  updateCaptionsButton();
 
   const rec = new Recognition();
   rec.lang = "ja-JP";
@@ -165,8 +238,12 @@ function startListening() {
     recognizer = null;
     setListening(false);
     const text = (finalText || latest).trim();
-    if (text) search(text);
-    else if (!failed) setStatus("聞き取れませんでした。もう一度マイクを押してください。");
+    if (text) {
+      search(text);
+      return;
+    }
+    if (!failed) setStatus("聞き取れませんでした。もう一度マイクを押してください。");
+    startCaptionsIfPlaying(); // 何も言わなかったら、止めていた字幕を再開する
   };
 
   recognizer = rec;
@@ -185,7 +262,7 @@ function closeStageIfOpen() {
 // ---------------------------------------------------------------- 検索
 
 async function search(raw) {
-  const query = cleanQuery(raw);
+  const { lang, query } = parseRequest(raw);
   if (!query) return;
   els.input.value = "";
   els.input.blur();
@@ -198,7 +275,25 @@ async function search(raw) {
   setStatus(`「${query}」を探しています…`, "busy");
 
   try {
-    const res = await fetch(`api/search?q=${encodeURIComponent(query)}`);
+    // 「英語で〇〇」なら〇〇をその言語に訳してから、その言語の YouTube で探す
+    let searchQuery = query;
+    if (lang !== "ja") {
+      const name = LANGUAGES[lang].name;
+      els.nowTitle.textContent = `「${query}」を${name}にしています…`;
+      try {
+        searchQuery = await translateText(query, "ja", lang);
+      } catch {
+        toast(`${name}に訳せなかったので、日本語のまま探します`);
+      }
+      els.nowTitle.textContent = `${name}:「${searchQuery}」を探しています…`;
+      toast(`${name}:「${searchQuery}」`, 3000);
+    }
+    state.lang = lang;
+    captions.stop();
+    captions.clear();
+
+    const params = new URLSearchParams({ q: searchQuery, lang });
+    const res = await fetch(`api/search?${params}`);
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
     if (!data.results?.length) throw new Error("見つかりませんでした");
@@ -291,9 +386,14 @@ function onStateChange(event) {
     els.spinner.hidden = true;
     clearTimeout(state.watchdog);
     if (state.player.isMuted()) els.unmute.hidden = false;
-  } else if (event.data === YT.PlayerState.ENDED) {
-    els.drawer.hidden = false;
-    wakeControls();
+    startCaptionsIfPlaying();
+  } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+    captions.stop();
+    updateCaptionsButton();
+    if (event.data === YT.PlayerState.ENDED) {
+      els.drawer.hidden = false;
+      wakeControls();
+    }
   }
 }
 
@@ -391,9 +491,31 @@ els.unmute.addEventListener("click", () => {
   player.unMute();
   player.setVolume(100);
   player.playVideo();
+  // タップの中で始めると、iOS でもマイクの聞き取りが許可されやすい
+  setTimeout(startCaptionsIfPlaying, 300);
   setTimeout(() => {
     if (player.isMuted?.()) toast("動画の🔇ボタンをタップして音を出してください", 4000);
   }, 800);
+});
+
+els.captionsToggle.addEventListener("click", () => {
+  wakeControls();
+  if (!LiveCaptions.supported) {
+    toast("このブラウザは音声認識に対応していないため、字幕を出せません", 4000);
+    return;
+  }
+  if (state.captionsOn && captions.active) {
+    state.captionsOn = false;
+    captions.stop();
+    captions.clear();
+    toast("字幕をオフにしました");
+  } else {
+    state.captionsOn = true;
+    // 再生中でなくても、ボタンを押したら聞き取りを始める（タップの中で始める必要があるため）
+    captions.start(state.lang, LANGUAGES[state.lang].speech);
+    toast(`字幕をオンにしました（${LANGUAGES[state.lang].name}）`);
+  }
+  updateCaptionsButton();
 });
 
 els.controls.addEventListener("pointerdown", wakeControls);

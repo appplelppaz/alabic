@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node server.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --check app.js && node --check captions.js && node --check query.js && node --test test/*.test.mjs"
   },
   "engines": { "node": ">=18" }
 }
