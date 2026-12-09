@@ -17,12 +17,8 @@
 </head>
 <body>
   <main id="home" class="home">
-    <header>
-      <h1>VoiceTube</h1>
-      <p class="sub">見たい動画を話すと、全画面で再生します</p>
-    </header>
 
-    <p id="status" class="status" role="status" aria-live="polite">マイクを押して、見たい動画を話してください</p>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
     <p id="transcript" class="transcript" aria-live="polite"></p>
 
     <button id="mic" class="mic" type="button" aria-label="話しかける">
@@ -30,26 +26,15 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg>
     </button>
 
-    <p class="example">例:「猫の動画が見たい」「米津玄師のLemonを再生して」</p>
 
-    <form id="search-form" class="search" autocomplete="off">
-      <input id="q" type="search" enterkeyhint="search" placeholder="文字でも入力（キーボードの🎤もOK）" aria-label="見たい動画">
+    <form id="search-form" class="search" autocomplete="off" hidden>
+      <input id="q" type="search" enterkeyhint="search" placeholder="キーボードの🎤で話す" aria-label="見たい動画">
       <button type="submit" aria-label="再生">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
       </button>
     </form>
 
-    <section id="history-section" class="history" hidden>
-      <div class="history-head">
-        <h2>最近の検索</h2>
-        <button id="clear-history" type="button" class="text-btn">消去</button>
-      </div>
-      <div id="history" class="chips"></div>
-    </section>
 
-    <p id="install-hint" class="install-hint" hidden>
-      ホーム画面に追加すると、アドレスバーも消えて本当の全画面になります（共有ボタン →「ホーム画面に追加」）。
-    </p>
   </main>
 
   <section id="stage" class="stage" hidden aria-label="動画プレイヤー">

@@ -8,10 +8,6 @@ const els = {
   mic: $("#mic"),
   form: $("#search-form"),
   input: $("#q"),
-  historySection: $("#history-section"),
-  history: $("#history"),
-  clearHistory: $("#clear-history"),
-  installHint: $("#install-hint"),
   stage: $("#stage"),
   spinner: $("#spinner"),
   controls: $("#controls"),
@@ -94,7 +90,7 @@ function closeStage() {
   els.toast.hidden = true;
   document.body.style.overflow = "";
   exitFullscreen();
-  setStatus("マイクを押して、見たい動画を話してください");
+  setStatus("");
   els.transcript.textContent = "";
 }
 
@@ -118,10 +114,10 @@ function setListening(on) {
 
 function startListening() {
   if (!Recognition) {
-    // 音声認識が使えないブラウザ: キーボードの音声入力（🎤）で話してもらう
+    // 音声認識が使えないブラウザ: 入力欄を出し、キーボードの音声入力（🎤）で話してもらう
     closeStageIfOpen();
+    els.form.hidden = false;
     els.input.focus();
-    setStatus("キーボードの🎤（音声入力）で話して、▶ を押してください");
     return;
   }
   if (recognizer) {
@@ -191,7 +187,6 @@ function closeStageIfOpen() {
 async function search(raw) {
   const query = cleanQuery(raw);
   if (!query) return;
-  remember(query);
   els.input.value = "";
   els.input.blur();
 
@@ -352,41 +347,6 @@ function highlightCandidate() {
   }
 }
 
-// ---------------------------------------------------------------- 履歴
-
-const HISTORY_KEY = "voicetube.history";
-
-function loadHistory() {
-  try {
-    return JSON.parse(localStorage.getItem(HISTORY_KEY)) ?? [];
-  } catch {
-    return [];
-  }
-}
-
-function remember(query) {
-  const list = [query, ...loadHistory().filter((q) => q !== query)].slice(0, 20);
-  localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
-  renderHistory();
-}
-
-function renderHistory() {
-  const list = loadHistory();
-  els.historySection.hidden = list.length === 0;
-  els.history.replaceChildren(
-    ...list.map((query) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = query;
-      button.addEventListener("click", () => {
-        enterFullscreen();
-        search(query);
-      });
-      return button;
-    }),
-  );
-}
-
 // ---------------------------------------------------------------- 操作
 
 els.mic.addEventListener("click", () => {
@@ -438,29 +398,12 @@ els.unmute.addEventListener("click", () => {
 
 els.controls.addEventListener("pointerdown", wakeControls);
 
-els.clearHistory.addEventListener("click", () => {
-  localStorage.removeItem(HISTORY_KEY);
-  renderHistory();
-});
-
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !els.stage.hidden) closeStage();
 });
 
 // ---------------------------------------------------------------- 起動
 
-const isStandalone =
-  window.matchMedia("(display-mode: fullscreen)").matches ||
-  window.matchMedia("(display-mode: standalone)").matches ||
-  navigator.standalone === true;
-const isIPhone = /iPhone|iPod/.test(navigator.userAgent);
-els.installHint.hidden = !(isIPhone && !isStandalone);
-
-if (!Recognition) {
-  els.status.textContent = "▶ の横の入力欄で、キーボードの🎤（音声入力）を使って話してください";
-}
-
-renderHistory();
 loadYouTubeApi();
 
 // ?q=猫 で開くと、すぐに検索して再生する（iOS ショートカット・Siri 用）
