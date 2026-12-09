@@ -49,10 +49,13 @@
       <button id="again" class="icon-btn" type="button" aria-label="別の動画を話す">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg>
       </button>
+      <button id="toggle-captions" class="icon-btn text-icon" type="button" aria-label="字幕（文字起こしと日本語訳）" aria-pressed="false">字</button>
       <button id="toggle-list" class="icon-btn" type="button" aria-label="ほかの候補">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
       </button>
     </div>
+
+    <div id="captions" class="captions" aria-live="polite" hidden></div>
 
     <button id="unmute" class="unmute" type="button" hidden>
       <span>🔊 タップして音を出す</span>

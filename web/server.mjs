@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
-import { handleSearch } from "./lib/handler.mjs";
+import { handleSearch, handleTranslate } from "./lib/handler.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const port = Number(process.env.PORT) || 8080;
@@ -19,8 +19,9 @@ const types = {
 
 createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
-  if (url.pathname === "/api/search") {
-    const response = await handleSearch(new Request(url));
+  const api = { "/api/search": handleSearch, "/api/translate": handleTranslate }[url.pathname];
+  if (api) {
+    const response = await api(new Request(url));
     res.writeHead(response.status, Object.fromEntries(response.headers));
     res.end(await response.text());
     return;

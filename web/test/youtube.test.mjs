@@ -61,8 +61,26 @@ test("searchYouTube は検索語をエンコードして動画フィルタ付き
     return new Response(html, { status: 200 });
   };
   const results = await searchYouTube("猫 動画", { fetchImpl });
-  assert.match(requested, /search_query=%E7%8C%AB%20%E5%8B%95%E7%94%BB&sp=EgIQAQ%3D%3D$/);
+  assert.match(requested, /search_query=%E7%8C%AB%20%E5%8B%95%E7%94%BB&sp=EgIQAQ%3D%3D&hl=ja&gl=JP$/);
   assert.equal(results.length, 2);
+});
+
+test("searchYouTube は lang に合わせて hl / gl / Accept-Language を変える", async () => {
+  let requested = "";
+  let headers = {};
+  const fetchImpl = async (url, init) => {
+    requested = url;
+    headers = init.headers;
+    return new Response(html, { status: 200 });
+  };
+  await searchYouTube("cat", { fetchImpl, lang: "en" });
+  assert.match(requested, /&hl=en&gl=US$/);
+  assert.match(headers["Accept-Language"], /^en-US/);
+});
+
+test("handleSearch: 不正な lang は 400", async () => {
+  const res = await handleSearch(new Request("http://x/api/search?q=a&lang=xx"));
+  assert.equal(res.status, 400);
 });
 
 test("handleSearch: q が無いと 400", async () => {
