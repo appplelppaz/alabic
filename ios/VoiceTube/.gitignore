@@ -1,0 +1,7 @@
+*.xcodeproj/
+VoiceTube/Info.plist
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.DS_Store
