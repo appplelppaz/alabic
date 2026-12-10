@@ -25,14 +25,23 @@ export async function handleTranslate(request) {
   const text = params.get("text")?.trim() ?? "";
   const from = params.get("from") ?? "";
   const to = params.get("to") ?? "";
-  if (!text) return json({ error: "text を指定してください" }, 400);
-  if (text.length > 500) return json({ error: "text が長すぎます" }, 400);
-  if (!LANGS.includes(from) || !LANGS.includes(to)) return json({ error: "from / to が不正です" }, 400);
+  // YouTube のページで動く 2行字幕（userscripts/）からも呼べるようにする
+  const origin = request.headers.get("origin") ?? "";
+  const cors = /^https:\/\/(m|www)\.youtube\.com$/.test(origin)
+    ? { "Access-Control-Allow-Origin": origin, Vary: "Origin" }
+    : {};
+  if (!text) return json({ error: "text を指定してください" }, 400, cors);
+  if (text.length > 500) return json({ error: "text が長すぎます" }, 400, cors);
+  if (!LANGS.includes(from) || !LANGS.includes(to)) return json({ error: "from / to が不正です" }, 400, cors);
   try {
     const translated = await translate(text, from, to);
-    return json({ text: translated }, 200, { "Cache-Control": "public, max-age=3600, s-maxage=86400" });
+    return json({ text: translated }, 200, {
+      // YouTube から来たときは CDN に溜めない（Origin ごとに応答のヘッダーが違うため）
+      "Cache-Control": origin && cors.Vary ? "private, max-age=3600" : "public, max-age=3600, s-maxage=86400",
+      ...cors,
+    });
   } catch (err) {
-    return json({ error: String(err?.message ?? err) }, 502);
+    return json({ error: String(err?.message ?? err) }, 502, cors);
   }
 }
 
