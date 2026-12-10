@@ -41,6 +41,27 @@ iPhone / iPad の Brave（ほかのブラウザでも可）で開くWebアプリ
 - 端末のエコーキャンセルが動画の音を消してしまい、聞き取れない端末があります（特に iPhone / iPad）
 - YouTube の字幕データを直接取り出す方法は、YouTube のボット対策（BotGuard のトークン）が必要になったため使っていません
 
+## 2行字幕（原文＋日本語）— Safari の拡張で YouTube に足す
+
+Web アプリでは YouTube の埋め込みの中を読めないため、原文と日本語訳の同時表示は
+**iPad / iPhone の Safari ＋「Userscripts」アプリ**で行います（`userscripts/youtube-dual-captions.user.js`）。
+
+- YouTube のページ（m.youtube.com / www.youtube.com）で、プレーヤーが出している字幕（自動生成を含む）を読み取り、
+  **原文（白）の下に日本語訳（黄）**を出す。YouTube の字幕は隠して、この2行に置き換える
+- 言語（英語・中国語・スペイン語・フランス語）は字幕の文から見分ける。日本語の動画では何もしない
+- 翻訳はこのアプリの `/api/translate`。自動生成字幕は1語ずつ増えるので、書き換わりが落ち着いたら（最長1.5秒ごとに）訳す
+- 2行字幕はプレーヤーの中に置くので、YouTube の全画面でも表示される（はず。iPad の実機で要確認）
+- YouTube が字幕の表示の作り（`.ytp-caption-segment`）を変えると読み取れなくなる
+
+**入れ方（iPad）**
+1. App Store で「**Userscripts**」をインストールして一度開き、案内に従ってスクリプトを置くフォルダを選ぶ
+2. 設定 → アプリ → **Safari** → **機能拡張** → **Userscripts** をオンにし、Web サイトへのアクセスを「許可」
+3. Safari で https://voicetube-yt.netlify.app/userscripts/youtube-dual-captions.user.js を開き、
+   アドレスバーの拡張機能のメニュー → Userscripts → 「**Install**」
+4. Safari で YouTube の動画を開き、YouTube の **字幕（CC）をオン**にする
+
+Brave（iOS）は拡張機能に対応していないので、この2行字幕は Safari だけで使えます。
+
 ## 翻訳の設定
 
 翻訳は `/api/translate` で行います。
@@ -94,6 +115,7 @@ Brave で開きたいときは 2 の URL を `brave://open-url?url=https%3A%2F%2
 web/
 ├── index.html / style.css / app.js   画面（ホーム ↔ 全画面プレイヤー）
 ├── query.js                          話し言葉 → 検索語・言語の指定
+├── userscripts/youtube-dual-captions.user.js   Safari（Userscripts）用の2行字幕
 ├── captions.js                       マイクで動画の音声を聞き取って字幕にする
 ├── manifest.webmanifest, icons/      ホーム画面に追加したときの設定（display: fullscreen）
 ├── lib/youtube.mjs                   YouTube の検索ページから動画一覧を取り出す（APIキー不要）

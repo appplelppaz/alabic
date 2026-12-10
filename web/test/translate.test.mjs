@@ -50,3 +50,14 @@ test("handleTranslate: 不正な言語は 400", async () => {
   const res = await handleTranslate(new Request("http://x/api/translate?text=a&from=ja&to=de"));
   assert.equal(res.status, 400);
 });
+
+test("handleTranslate: YouTube のページからは CORS を許可する", async () => {
+  const req = new Request("http://x/api/translate?text=a&from=ja&to=de", { headers: { origin: "https://m.youtube.com" } });
+  const res = await handleTranslate(req);
+  assert.equal(res.status, 400);
+  assert.equal(res.headers.get("access-control-allow-origin"), "https://m.youtube.com");
+  const other = await handleTranslate(
+    new Request("http://x/api/translate?text=a&from=ja&to=de", { headers: { origin: "https://evil.example" } }),
+  );
+  assert.equal(other.headers.get("access-control-allow-origin"), null);
+});
